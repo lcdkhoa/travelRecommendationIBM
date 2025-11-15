@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TravelBloom</title>
+    <style>
+        /* ====== CSS chung ====== */
+        body {
+            margin: 0; font-family: Arial, sans-serif; background-color: #f2f2f2;
+        }
+        nav {
+            background-color: #004d99;
+            padding: 10px 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        nav a {
+            color: white; text-decoration: none; font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 3px;
+        }
+        nav a:hover {
+            background-color: #0066cc;
+        }
+        nav input[type="text"] {
+            flex-grow: 1;
+            padding: 5px 10px;
+            border-radius: 3px;
+            border: none;
+            font-size: 16px;
+        }
+        nav button {
+            background-color: #0066cc;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        nav button:hover {
+            background-color: #004d99;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        h1, h2 {
+            color: #004d99;
+        }
+        /* Task 3 - Background image Home */
+        #home-page {
+            background: url('background.jpg') no-repeat center center/cover;
+            color: white;
+            min-height: 400px;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+        #home-page h1 {
+            font-size: 3em;
+            margin-bottom: 0.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+        #home-page p {
+            font-size: 1.3em;
+            max-width: 700px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        }
+        /* Social icons */
+        .social-icons {
+            margin-top: 20px;
+        }
+        .social-icons img {
+            width: 40px;
+            margin: 0 10px;
+            vertical-align: middle;
+            cursor: pointer;
+            filter: drop-shadow(1px 1px 1px black);
+        }
+        /* About Us page */
+        #about-page .team-member {
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            max-width: 400px;
+        }
+        /* Contact Us form */
+        #contact-page form {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        #contact-page label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        #contact-page input[type="text"],
+        #contact-page input[type="email"],
+        #contact-page textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            border: 1px solid #999;
+            resize: vertical;
+        }
+        #contact-page button {
+            background-color: #004d99;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+        #contact-page button:hover {
+            background-color: #003366;
+        }
+        /* Recommendation results */
+        #results {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .recommendation {
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 0 8px #ccc;
+            width: 280px;
+            overflow: hidden;
+            text-align: center;
+        }
+        .recommendation img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .recommendation h3 {
+            margin: 10px 0 5px;
+            color: #004d99;
+        }
+        .recommendation p {
+            padding: 0 10px 15px;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <a href="#" id="nav-home">Home</a>
+        <a href="#" id="nav-about">About Us</a>
+        <a href="#" id="nav-contact">Contact Us</a>
+        <input type="text" id="search-input" placeholder="Search recommendations..." />
+        <button id="search-btn">Search</button>
+        <button id="reset-btn">Reset</button>
+    </nav>
+
+    <!-- Main content container -->
+    <div class="container">
+        <!-- Home Page -->
+        <section id="home-page">
+            <h1>Welcome to TravelBloom</h1>
+            <p>Your ultimate travel recommendation site to explore beaches, temples, and countries worldwide.</p>
+            <div class="social-icons">
+                <a href="https://facebook.com" target="_blank"><img src="facebook.png" alt="Facebook" title="Facebook" /></a>
+                <a href="https://twitter.com" target="_blank"><img src="twitter.png" alt="Twitter" title="Twitter" /></a>
+                <a href="https://instagram.com" target="_blank"><img src="instagram.png" alt="Instagram" title="Instagram" /></a>
+            </div>
+        </section>
+
+        <!-- About Us Page -->
+        <section id="about-page" style="display:none;">
+            <h2>About Us</h2>
+            <p>TravelBloom is dedicated to providing the best travel recommendations and helping you explore new destinations with ease.</p>
+            <h3>Our Team</h3>
+            <div class="team-member">
+                <strong>John Doe</strong><br />
+                Role: Founder & CEO
+            </div>
+            <div class="team-member">
+                <strong>Jane Smith</strong><br />
+                Role: Travel Expert
+            </div>
+            <div class="team-member">
+                <strong>Emily Johnson</strong><br />
+                Role: Marketing Manager
+            </div>
+        </section>
+
+        <!-- Contact Us Page -->
+        <section id="contact-page" style="display:none;">
+            <h2>Contact Us</h2>
+            <form id="contact-form">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required />
+                <label for="email">Email:</label>
+                <input type="email" id="email" required />
+                <label for="message">Message:</label>
+                <textarea id="message" rows="5" required></textarea>
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" style="margin-top:40px;"></section>
+    </div>
+
+    <script>
+        // Task 6 - Fetch data from JSON file
+        let recommendations = [];
+
+        async function fetchRecommendations() {
+            try {
+                const response = await fetch('travel_recommendation_api.json');
+                recommendations = await response.json();
+                console.log('Fetched data:', recommendations);
+            } catch (error) {
+                console.error('Error fetching recommendations:', error);
+            }
+        }
+        fetchRecommendations();
+
+        // Elements
+        const navHome = document.getElementById('nav-home');
+        const navAbout = document.getElementById('nav-about');
+        const navContact = document.getElementById('nav-contact');
+        const homePage = document.getElementById('home-page');
+        const aboutPage = document.getElementById('about-page');
+        const contactPage = document.getElementById('contact-page');
+        const resultsSection = document.getElementById('results');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const navbar = document.getElementById('navbar');
+
+        // Task 2 and 7: Search logic and navbar control
+
+        // Function to display page sections
+        function showPage(page) {
+            homePage.style.display = 'none';
+            aboutPage.style.display = 'none';
+            contactPage.style.display = 'none';
+            resultsSection.innerHTML = '';
+            searchInput.value = '';
+            if (page === 'home') {
+                homePage.style.display = 'block';
+                navbar.innerHTML = `
+                    <a href="#" id="nav-home">Home</a>
+                    <a href="#" id="nav-about">About Us</a>
+                    <a href="#" id="nav-contact">Contact Us</a>
+                    <input type="text" id="search-input" placeholder="Search recommendations..." />
+                    <button id="search-btn">Search</button>
+                    <button id="reset-btn">Reset</button>
+                `;
+            } else if (page === 'about') {
+                aboutPage.style.display = 'block';
+                navbar.innerHTML = `
+                    <a href="#" id="nav-home">Home</a>
+                    <a href="#" id="nav-about">About Us</a>
+                    <a href="#" id="nav-contact">Contact Us</a>
+                `;
+            } else if (page === 'contact') {
+                contactPage.style.display = 'block';
+                navbar.innerHTML = `
+                    <a href="#" id="nav-home">Home</a>
+                    <a href="#" id="nav-about">About Us</a>
+                    <a href="#" id="nav-contact">Contact Us</a>
+                `;
+            }
+            // Re-assign event listeners after navbar innerHTML change
+            assignNavEvents();
+        }
+
+        function assignNavEvents() {
+            document.getElementById('nav-home').addEventListener('click', e => {
+                e.preventDefault();
+                showPage('home');
+            });
+            document.getElementById('nav-about').addEventListener('click', e => {
+                e.preventDefault();
+                showPage('about');
+            });
+            document.getElementById('nav-contact').addEventListener('click', e => {
+                e.preventDefault();
+                showPage('contact');
+            });
+            const sBtn = document.getElementById('search-btn');
+            if (sBtn) {
+                sBtn.addEventListener('click', e => {
+                    e.preventDefault();
+                    performSearch();
+                });
+            }
+            const rBtn = document.getElementById('reset-btn');
+            if (rBtn) {
+                rBtn.addEventListener('click', e => {
+                    e.preventDefault();
+                    clearResults();
+                });
+            }
+        }
+
+        // Initial setup
+        assignNavEvents();
+
+        // Task 7 & 8: Search and display recommendations
+
+        function performSearch() {
+            const keyword = searchInput.value.trim().toLowerCase();
+            if (!keyword) {
+                alert('Please enter a keyword to search.');
+                return;
+            }
+
+            let filtered = [];
+
+            if (['beach', 'beaches'].includes(keyword)) {
+                filtered = recommendations.filter(rec => rec.category.toLowerCase() === 'beach');
+            } else if (['temple', 'temples'].includes(keyword)) {
+                filtered = recommendations.filter(rec => rec.category.toLowerCase() === 'temple');
+            } else if (recommendations.some(rec => rec.country.toLowerCase() === keyword)) {
+                filtered = recommendations.filter(rec => rec.country.toLowerCase() === keyword);
+            } else {
+                alert('No recommendations found for this keyword.');
+                return;
+            }
+
+            displayResults(filtered);
+        }
+
+        // Task 8: Display function
+        function displayResults(items) {
+            resultsSection.innerHTML = '';
+            if (items.length === 0) {
+                resultsSection.innerHTML = '<p>No recommendations found.</p>';
+                return;
+            }
+            for (const item of items) {
+                const div = document.createElement('div');
+                div.classList.add('recommendation');
+                div.innerHTML = `
+                    <img src="${item.imageUrl}" alt="${item.name}" />
+                    <h3>${item.name}</h3>
+                    <p>${item.description}</p>
+                `;
+                resultsSection.appendChild(div);
+            }
+        }
+
+        // Task 9: Clear button logic
+        function clearResults() {
+            resultsSection.innerHTML = '';
+            searchInput.value = '';
+        }
+
+        // Task 5: Contact form submission
+        document.addEventListener('submit', e => {
+            if (e.target && e.target.id === 'contact-form') {
+                e.preventDefault();
+                alert('Thank you for contacting us! We will get back to you shortly.');
+                e.target.reset();
+            }
+        });
+
+        // Show home page on initial load
+        showPage('home');
+    </script>
+</body>
+</html>
